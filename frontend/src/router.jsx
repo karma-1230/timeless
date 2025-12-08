@@ -11,7 +11,6 @@ import Login from "./User/Pages/Login";
 import AboutUs from "./User/Pages/AboutUs";
 import ContactUs from "./User/Pages/ContactUs";
 import Profile from "./User/Pages/Profile";
-import Cart from "./User/Pages/Cart";
 import Checkout from "./User/Pages/Checkout";
 import CheckoutSuccess from "./User/Pages/CheckoutSuccess";
 import ProductDescription from "./User/Pages/ProductDescription";
