@@ -31,7 +31,6 @@ const router = createBrowserRouter([
     { path: "/update-item/:id", element: <UpdateItem /> },
     { path: "/view-items", element: <ViewItems /> },
     { path: "/profile", element: <Profile /> },
-    { path: "/cart", element: <Cart /> },
     { path: "/checkout", element: <Checkout /> },
     { path: "/checkout/success", element: <CheckoutSuccess /> },
     { path: "/product", element: <ProductDescription /> },
