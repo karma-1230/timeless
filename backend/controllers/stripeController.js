@@ -76,8 +76,8 @@ export const createCheckoutSession = async (req, res) => {
             payment_method_types: ["card"],
             line_items: stripeLineItems,
             mode: "payment",
-            success_url: "http://localhost:5173/checkout/success",
-            cancel_url: "http://localhost:5173/checkout",
+            success_url: "https://thetimeless.vercel.app/checkout/success",
+            cancel_url: "https://thetimeless.vercel.app/checkout",
             metadata: { userId }, // store user for webhook
         });
 

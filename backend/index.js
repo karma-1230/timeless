@@ -11,7 +11,7 @@ import stripeRoutes from "./routes/stripe.js"
 dotenv.config();
 const app = express();
 app.use(cors({
-    origin: "http://localhost:5173", // your frontend URL
+    origin: "https://thetimeless.vercel.app", // your frontend URL
 }));
 app.use(express.json());
 
