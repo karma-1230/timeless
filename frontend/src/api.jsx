@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://localhost:5000",
+    baseURL: "http://https://timeless-backend.vercel.app",
 });
 
 
@@ -11,8 +11,8 @@ export const signupUser = (data) => api.post("/user/signup", data);
 export const sendContactForm = (data) => api.post("/user/contactus", data);
 
 export const addToCart = async (productId, quantity) => {
-    return axios.post(
-        "http://localhost:5000/user/cart",
+    return api.post(
+        "/user/cart",
         { productId, quantity },
         {
             headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },

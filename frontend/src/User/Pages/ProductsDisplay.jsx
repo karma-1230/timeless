@@ -98,7 +98,7 @@ function ProductsDisplay() {
                         >
                             <div className={styles.imageContainer}>
                                 <img
-                                    src={`http://localhost:5000/${p.image.replace(/^\/+/, "")}`}
+                                    src={`https://timeless-backend.vercel.app/${p.image.replace(/^\/+/, "")}`}
                                     alt={p.title}
                                 />
                                 <span
