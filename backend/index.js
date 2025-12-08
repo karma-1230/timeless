@@ -1,14 +1,12 @@
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 import userRoutes from "./routes/userRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import stripeRoutes from "./routes/stripe.js"
 
 
-dotenv.config();
 const app = express();
 app.use(cors({
     origin: "https://thetimeless.vercel.app", // your frontend URL
