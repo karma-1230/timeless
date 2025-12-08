@@ -51,7 +51,7 @@ export const deleteItem = async (id) => {
 
 
     return api.delete(`admin/items/${id}`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
     });
 };
 

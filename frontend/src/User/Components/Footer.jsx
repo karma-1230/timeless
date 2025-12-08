@@ -48,8 +48,8 @@ function Footer() {
           <div className="col-6 col-md-4 mb-4">
             <h4 className={styles.heading}>Our Company</h4>
             <div className={styles.linkGroup}>
-              <p><a href="#">About Us</a></p>
-              <p><a href="#">Contact Us</a></p>
+              <p><a href="/AboutUs">About Us</a></p>
+              <p><a href="/ContactUs">Contact Us</a></p>
             </div>
           </div>
 

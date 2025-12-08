@@ -9,7 +9,6 @@ router.post("/login", adminLogin);
 
 // Add item with multiple images (max 5)
 router.post("/item", verifyAdmin, upload.single("image"), addItem);
-
 // Update item by ID
 router.put("/item/:id", verifyAdmin, upload.single("image"), updateItem);
 
@@ -17,5 +16,4 @@ router.put("/item/:id", verifyAdmin, upload.single("image"), updateItem);
 router.get("/items", verifyAdmin, getItems);
 
 router.delete("/items/:id", verifyAdmin, deleteProduct);
-
 export default router;

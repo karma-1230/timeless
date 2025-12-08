@@ -1,45 +1,45 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useContext, useEffect, useState } from "react";
 import Navbar from "../Components/Navbar";
-import { getProductById, addToCart, submitRating } from "../../api";
+import Footer from "../Components/Footer";
 import styles from "../Styles/ProductDescription.module.css";
-import Footer from "../Components/Footer"
+import { ProductContext } from "../context/ProductContext";
+import { useNavigate } from "react-router-dom";
+import { addToCart, submitRating } from "../../api";
 
 const ProductDescription = () => {
-    const { id } = useParams();
-    const [product, setProduct] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const { selectedProduct: product } = useContext(ProductContext);
+    const navigate = useNavigate();
+
     const [quantity, setQuantity] = useState(1);
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
     const [averageRating, setAverageRating] = useState(0);
 
+    // If user refreshes → context is empty → redirect to product listing
     useEffect(() => {
-        const loadProduct = async () => {
-            try {
-                const res = await getProductById(id);
-                setProduct(res.data);
+        console.log(product)
+        if (!product) {
+            navigate("/products");
+            return;
+        }
 
-                if (res.data.ratings.length > 0) {
-                    const avg =
-                        res.data.ratings.reduce((acc, r) => acc + r.rating, 0) /
-                        res.data.ratings.length;
-                    setAverageRating(avg);
-                }
+        // Calculate average rating
+        if (product.ratings && product.ratings.length > 0) {
+            const avg =
+                product.ratings.reduce((acc, r) => acc + r.rating, 0) /
+                product.ratings.length;
+            setAverageRating(avg);
+        } else {
+            setAverageRating(0);
+        }
+    }, [product, navigate]);
 
-                setLoading(false);
-            } catch (err) {
-                console.error(err);
-                setLoading(false);
-            }
-        };
-
-        loadProduct();
-    }, [id]);
+    if (!product) return null; // Prevent render crash during redirect
 
     const handleQuantityChange = (delta) => {
-        if (!product) return;
-        setQuantity((prev) => Math.max(1, Math.min(prev + delta, product.quantity)));
+        setQuantity((prev) =>
+            Math.max(1, Math.min(prev + delta, product.quantity))
+        );
     };
 
     const handleAddToCart = async () => {
@@ -60,30 +60,30 @@ const ProductDescription = () => {
 
         try {
             await submitRating(product._id, userRating, "");
-            const res = await getProductById(id);
-            setProduct(res.data);
+
+            // Manually update average rating locally (no API fetch needed)
+            const newRatings = [...product.ratings, { rating: userRating }];
             const avg =
-                res.data.ratings.reduce((acc, r) => acc + r.rating, 0) /
-                res.data.ratings.length;
+                newRatings.reduce((acc, r) => acc + r.rating, 0) /
+                newRatings.length;
+
             setAverageRating(avg);
-            alert("Rating submitted!");
             setUserRating(0);
             setHoverRating(0);
+
+            alert("Rating submitted!");
         } catch (err) {
             console.error(err);
             alert("Failed to submit rating");
         }
     };
 
-    if (loading)
-        return <p style={{ textAlign: "center", marginTop: "100px" }}>Loading...</p>;
-    if (!product)
-        return <p style={{ textAlign: "center", marginTop: "100px" }}>Product not found</p>;
-
     return (
         <>
             <Navbar />
+
             <div className={styles.productPage}>
+                {/* LEFT SIDE IMG */}
                 <div className={styles.leftColumn}>
                     <div className={styles.imageWrapper}>
                         <img
@@ -94,26 +94,38 @@ const ProductDescription = () => {
                     </div>
                 </div>
 
+                {/* RIGHT SIDE DETAILS */}
                 <div className={styles.rightColumn}>
                     <h1 className={styles.title}>{product.title}</h1>
                     <p className={styles.category}>{product.category}</p>
+
+                    {/* PRICE */}
                     <div className={styles.price}>
                         {product.discount > 0 && (
                             <span className={styles.originalPrice}>
-                                PKR {(product.price * (100 / (100 - product.discount))).toFixed(0)}
+                                PKR{" "}
+                                {(
+                                    product.price *
+                                    (100 / (100 - product.discount))
+                                ).toFixed(0)}
                             </span>
                         )}
-                        <span className={styles.salePrice}>PKR {product.price}</span>
+
+                        <span className={styles.salePrice}>
+                            PKR {product.price}
+                        </span>
                     </div>
 
-                    {/* Ratings */}
+                    {/* RATINGS */}
                     <div className={styles.ratingSection}>
                         <div className={styles.currentRating}>
                             {Array.from({ length: 5 }, (_, i) => (
                                 <span
                                     key={i}
                                     className={
-                                        i < Math.round(averageRating) ? styles.filledStar : styles.emptyStar
+                                        i < Math.round(averageRating)
+                                            ? styles.filledStar
+                                            : styles.emptyStar
                                     }
                                 >
                                     ★
@@ -124,12 +136,15 @@ const ProductDescription = () => {
                             </span>
                         </div>
 
+                        {/* USER RATING INPUT */}
                         <div className={styles.userRating}>
                             {Array.from({ length: 5 }, (_, i) => (
                                 <span
                                     key={i}
                                     className={
-                                        i < (hoverRating || userRating) ? styles.filledStar : styles.emptyStar
+                                        i < (hoverRating || userRating)
+                                            ? styles.filledStar
+                                            : styles.emptyStar
                                     }
                                     onMouseEnter={() => setHoverRating(i + 1)}
                                     onMouseLeave={() => setHoverRating(0)}
@@ -138,31 +153,42 @@ const ProductDescription = () => {
                                     ★
                                 </span>
                             ))}
-                            <button className={styles.submitRatingBtn} onClick={handleRatingSubmit}>
+                            <button
+                                className={styles.submitRatingBtn}
+                                onClick={handleRatingSubmit}
+                            >
                                 Submit Rating
                             </button>
                         </div>
                     </div>
 
-                    {/* Quantity Selector */}
+                    {/* QUANTITY SELECTOR */}
                     <div className={styles.quantitySelector}>
-                        <button onClick={() => handleQuantityChange(-1)}>-</button>
+                        <button onClick={() => handleQuantityChange(-1)}>
+                            -
+                        </button>
                         <span>{quantity}</span>
-                        <button onClick={() => handleQuantityChange(1)}>+</button>
+                        <button onClick={() => handleQuantityChange(1)}>
+                            +
+                        </button>
                     </div>
 
-                    {/* Add to Cart */}
-                    <button className={styles.addCartButton} onClick={handleAddToCart}>
+                    {/* ADD TO CART */}
+                    <button
+                        className={styles.addCartButton}
+                        onClick={handleAddToCart}
+                    >
                         Add to Cart
                     </button>
 
-                    {/* Product Description */}
+                    {/* DESCRIPTION */}
                     <div className={styles.descriptionSection}>
                         <h3>Product Details</h3>
                         <p>{product.description}</p>
                     </div>
                 </div>
             </div>
+
             <Footer />
         </>
     );

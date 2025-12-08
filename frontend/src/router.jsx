@@ -25,7 +25,7 @@ const router = createBrowserRouter([
     { path: "/signup", element: <Signup /> },
     { path: "/AboutUs", element: <AboutUs /> },
     { path: "/ContactUs", element: <ContactUs /> },
-    { path: "/Products", element: <ProductsDisplay /> },
+    { path: "/Products/:category", element: <ProductsDisplay /> },
     { path: "/admin/dashboard", element: <Dashboard /> },
     { path: "/admin/manage-items", element: <ManageItems /> },
     { path: "/add-item", element: <AddItem /> },
@@ -35,7 +35,7 @@ const router = createBrowserRouter([
     { path: "/cart", element: <Cart /> },
     { path: "/checkout", element: <Checkout /> },
     { path: "/checkout/success", element: <CheckoutSuccess /> },
-    { path: "/product/:id", element: <ProductDescription /> },
+    { path: "/product", element: <ProductDescription /> },
     { path: "/orders", element: <Orders /> }
 ])
 

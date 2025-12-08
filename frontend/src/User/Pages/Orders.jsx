@@ -14,7 +14,7 @@ export default function Orders() {
             try {
                 if (!token) return;
                 const res = await axios.get("http://localhost:5000/user/getOrders", {
-                    headers: { Authorization: `Bearer ${token}` },
+                    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
                 });
                 setOrders(res.data.orders);
                 setLoading(false);

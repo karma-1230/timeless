@@ -20,6 +20,7 @@ const profileSchema = z.object({
 });
 
 export default function Profile() {
+    const url = "http://localhost:5000"
     const [editMode, setEditMode] = useState(false);
     const [profilePic, setProfilePic] = useState("/images/default-avatar.jpg");
     const [loading, setLoading] = useState(true);
@@ -161,7 +162,7 @@ export default function Profile() {
                     {/* Left Column: Profile Picture */}
                     <div className={styles.leftColumn}>
                         <div className={styles.profilePicWrapper}>
-                            <img src={profilePic} alt="Profile" className={styles.profilePic} />
+                            <img src={`${url}${profilePic}`} alt="Profile" className={styles.profilePic} />
                             {editMode && (
                                 <label className={styles.changePicBtn}>
                                     <span role="img" aria-label="camera">📷</span>

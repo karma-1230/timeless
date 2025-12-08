@@ -5,11 +5,14 @@ import 'bootstrap/dist/js/bootstrap.js'
 import App from './App.jsx'
 import { RouterProvider } from 'react-router-dom'
 import router from './router.jsx'
+import { ProductProvider } from './User/context/ProductContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router}>
-      <App />
-    </RouterProvider>
-  </StrictMode>,
+    <ProductProvider>
+      <RouterProvider router={router}>
+        <App />
+      </RouterProvider>
+    </ProductProvider>
+  </StrictMode >,
 )

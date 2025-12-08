@@ -67,7 +67,7 @@ export default function Navbar() {
           <div className="collapse navbar-collapse justify-content-center" id="mainNav">
             <ul className="navbar-nav text-center">
               <li className="nav-item">
-                <a className="nav-link text-dark" href="/winter-sale">WINTER SALE</a>
+                <a className="nav-link text-dark" href="/products/All">ALL COLLECTION</a>
               </li>
 
               <li className="nav-item dropdown">
@@ -75,8 +75,8 @@ export default function Navbar() {
                   TOPS
                 </a>
                 <ul className="dropdown-menu">
-                  <li><a className="dropdown-item" href="/tops/tshirts">T-Shirts</a></li>
-                  <li><a className="dropdown-item" href="/tops/hoodies">Hoodies</a></li>
+                  <li><a className="dropdown-item" href="/products/T-Shirts">T-Shirts</a></li>
+                  <li><a className="dropdown-item" href="/products/Hoodies">Hoodies</a></li>
                 </ul>
               </li>
 
@@ -85,18 +85,7 @@ export default function Navbar() {
                   BOTTOMS
                 </a>
                 <ul className="dropdown-menu">
-                  <li><a className="dropdown-item" href="/bottoms/pants">Pants</a></li>
-                  <li><a className="dropdown-item" href="/bottoms/shorts">Shorts</a></li>
-                </ul>
-              </li>
-
-              <li className="nav-item dropdown">
-                <a className="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">
-                  COLLECTIONS
-                </a>
-                <ul className="dropdown-menu">
-                  <li><a className="dropdown-item" href="/products">All</a></li>
-                  <li><a className="dropdown-item" href="/collections/bestsellers">Bestsellers</a></li>
+                  <li><a className="dropdown-item" href="/products/Pants">Pants</a></li>
                 </ul>
               </li>
             </ul>
