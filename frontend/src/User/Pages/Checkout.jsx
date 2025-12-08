@@ -17,7 +17,7 @@ export default function Checkout() {
                     return;
                 }
 
-                const res = await axios.get("https://timeless-backend.vercel.app/user/me", {
+                const res = await axios.get("http://timeless-backend.vercel.app/user/me", {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 setUser(res.data.user);
@@ -48,7 +48,7 @@ export default function Checkout() {
                 }));
 
             const res = await axios.post(
-                "https://timeless-backend.vercel.app/order/create-checkout-session",
+                "http://timeless-backend.vercel.app/order/create-checkout-session",
                 { lineItems },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -79,7 +79,7 @@ export default function Checkout() {
                         {user.cart.map((item, idx) => (
                             <div key={idx} className={styles.cartItem}>
                                 <img
-                                    src={`https://timeless-backend.vercel.app${item.product?.image}`}
+                                    src={`http://timeless-backend.vercel.app${item.product?.image}`}
                                     alt={item.product?.title}
                                     className={styles.image}
                                 />

@@ -20,7 +20,7 @@ const profileSchema = z.object({
 });
 
 export default function Profile() {
-    const url = "https://timeless-backend.vercel.app"
+    const url = "http://timeless-backend.vercel.app"
     const [editMode, setEditMode] = useState(false);
     const [profilePic, setProfilePic] = useState("/images/default-avatar.jpg");
     const [loading, setLoading] = useState(true);
@@ -46,7 +46,7 @@ export default function Profile() {
             try {
                 if (!token) return;
 
-                const res = await axios.get("https://timeless-backend.vercel.app/user/me", {
+                const res = await axios.get("http://timeless-backend.vercel.app/user/me", {
                     headers: { Authorization: `Bearer ${token}` },
                 });
 
@@ -113,7 +113,7 @@ export default function Profile() {
                 formData.append("profilePhoto", blob, "profile.jpg");
             }
 
-            const res = await axios.put("https://timeless-backend.vercel.app/user/update", formData, {
+            const res = await axios.put("http://timeless-backend.vercel.app/user/update", formData, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     "Content-Type": "multipart/form-data",
@@ -138,7 +138,7 @@ export default function Profile() {
         );
         if (confirmed) {
             try {
-                await axios.delete("https://timeless-backend.vercel.app/user/delete", {
+                await axios.delete("http://timeless-backend.vercel.app/user/delete", {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 alert("Profile deleted successfully!");

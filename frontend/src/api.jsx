@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://https://timeless-backend.vercel.app",
+    baseURL: "http://timeless-backend.vercel.app",
 });
 
 

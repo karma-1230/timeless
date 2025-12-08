@@ -72,7 +72,7 @@ const UpdateItem = () => {
                 setValue("quantity", item.quantity);
 
                 // Show current image
-                setCurrentImage(`https://timeless-backend.vercel.app${item.image}`);
+                setCurrentImage(`http://timeless-backend.vercel.app${item.image}`);
 
                 setLoading(false);
             } catch (error) {
