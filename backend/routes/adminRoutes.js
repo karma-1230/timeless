@@ -1,6 +1,6 @@
 import express from "express";
 import { adminLogin, addItem, updateItem, getItems, deleteProduct } from "../controllers/adminController.js";
-import { upload, verifyAdmin } from "../middleware.js";
+import { upload, verifyAdmin } from "../jwt.js";
 
 const router = express.Router(); // store files in memory
 

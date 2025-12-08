@@ -1,7 +1,7 @@
 import express from "express";
 import User from "../models/User.js"; // <- import your User model
 import { signupUser, loginUser, contactUs, deleteUser, updateUser, addToCart, getUser, getMyOrders } from "../controllers/userController.js";
-import { upload, verifyUser } from "../middleware.js";
+import { upload, verifyUser } from "../jwt.js";
 
 const router = express.Router();
 

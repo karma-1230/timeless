@@ -1,6 +1,6 @@
 import express from "express";
 import { getProducts, getProductById, addRating } from "../controllers/productController.js";
-import { verifyUser } from "../middleware.js";
+import { verifyUser } from "../jwt.js";
 
 const router = express.Router();
 

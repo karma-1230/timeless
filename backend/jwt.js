@@ -1,6 +1,5 @@
 import jwt from "jsonwebtoken";
 import multer from "multer";
-import path from "path";
 
 export const verifyUser = (req, res, next) => {
     const authHeader = req.headers.authorization;
