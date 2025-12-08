@@ -115,7 +115,7 @@ const ViewItems = () => {
                                     <img
                                         src={
                                             item.image
-                                                ? `http://timeless-backend.vercel.app${item.image}`
+                                                ? `https://timeless-backend.vercel.app${item.image}`
                                                 : "/placeholder.jpg"
                                         }
                                         alt={item.title}

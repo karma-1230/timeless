@@ -13,7 +13,7 @@ export default function Orders() {
         const fetchOrders = async () => {
             try {
                 if (!token) return;
-                const res = await axios.get("http://timeless-backend.vercel.app/user/getOrders", {
+                const res = await axios.get("https://timeless-backend.vercel.app/user/getOrders", {
                     headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
                 });
                 setOrders(res.data.orders);
@@ -59,7 +59,7 @@ export default function Orders() {
                             {order.items.map((item) => (
                                 <div key={item.product._id} className={styles.itemRow}>
                                     {console.log(item)}
-                                    <img src={`http://timeless-backend.vercel.app${item.product.image}` || "/images/default-avatar.jpg"} alt={item.product.title} />
+                                    <img src={`https://timeless-backend.vercel.app${item.product.image}` || "/images/default-avatar.jpg"} alt={item.product.title} />
                                     <div className={styles.itemDetails}>
                                         <h4>{item.product.title}</h4>
                                         <p>Qty: {item.quantity}</p>
