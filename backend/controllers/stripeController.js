@@ -1,73 +1,44 @@
-// // import Stripe from "stripe";
 
-// const stripe = new Stripe(process.env.stripe, { apiVersion: "2022-11-15" });
-
-// // export const createCheckoutSession = async (req, res) => {
-// //     try {
-// //         const { lineItems } = req.body;
-
-// //         if (!lineItems || !lineItems.length)
-// //             return res.status(400).json({ message: "Cart is empty" });
-
-// //         // Map to Stripe's expected format
-// //         const stripeLineItems = lineItems.map(item => ({
-// //             price_data: {
-// //                 currency: item.currency,
-// //                 product_data: {
-// //                     name: item.name,
-// //                     description: item.description,
-// //                     // images: item.images || [], // optional
-// //                 },
-// //                 unit_amount: item.amount, // amount in cents
-// //             },
-// //             quantity: item.quantity,
-// //         }));
-
-// //         const session = await stripe.checkout.sessions.create({
-// //             payment_method_types: ["card"],
-// //             line_items: stripeLineItems,
-// //             mode: "payment",
-// //             success_url: "http://localhost:5173/checkout/success",
-// //             cancel_url: "http://localhost:5173/checkout",
-// //         });
-
-// //         res.status(200).json({ url: session.url });
-// //     } catch (err) {
-// //         console.error(err);
-// //         res.status(500).json({ message: "Server error" });
-// //     }
-// // };
 import Stripe from "stripe";
 import User from "../models/User.js";
 import Order from "../models/Order.js";
 import mongoose from "mongoose";
 
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: "2022-11-15",
+});
 
 export const createCheckoutSession = async (req, res) => {
     try {
         const { lineItems } = req.body;
-        console.log(lineItems)
-        const userId = req.user.id; // assuming you have middleware that sets req.user
+        const userId = req.user.id;
 
         if (!lineItems || !lineItems.length) {
             return res.status(400).json({ message: "Cart is empty" });
         }
 
-        // Map to Stripe format
+        if (!process.env.STRIPE_SECRET_KEY) {
+            throw new Error("STRIPE_SECRET_KEY is not configured");
+        }
+
+        // Validate and map items to Stripe format
         const stripeLineItems = lineItems.map(item => ({
             price_data: {
-                currency: item.currency,
+                currency: item.currency || "usd",
                 product_data: {
                     name: item.name,
-                    description: item.description,
+                    description: item.description || "",
                 },
                 unit_amount: item.amount,
             },
             quantity: item.quantity,
         }));
 
-        // Calculate total amount
-        const totalAmount = lineItems.reduce((acc, item) => acc + item.amount * item.quantity, 0);
+        // Calculate total amount in cents
+        const totalAmount = lineItems.reduce(
+            (acc, item) => acc + item.amount * item.quantity,
+            0
+        );
 
         // Create Stripe checkout session
         const session = await stripe.checkout.sessions.create({
@@ -76,17 +47,19 @@ export const createCheckoutSession = async (req, res) => {
             mode: "payment",
             success_url: "https://thetimeless.vercel.app/checkout/success",
             cancel_url: "https://thetimeless.vercel.app/checkout",
-            metadata: { userId }, // store user for webhook
+            metadata: {
+                userId: userId.toString(),
+            },
         });
 
-        // Create pending order in DB
+        // Prepare order items
         const orderItems = lineItems.map(item => ({
-            product: new mongoose.Types.ObjectId(item.productId), // make sure you send productId in lineItems
+            product: new mongoose.Types.ObjectId(item.productId),
             quantity: item.quantity,
-            price: item.amount / 100, // store as normal price
+            price: item.amount / 100,
         }));
-        console.log(orderItems)
 
+        // Create pending order
         const order = new Order({
             user: new mongoose.Types.ObjectId(userId),
             items: orderItems,
@@ -97,12 +70,17 @@ export const createCheckoutSession = async (req, res) => {
 
         await order.save();
 
-        // Optionally: clear user cart now (or wait for webhook)
+        // Clear cart
         await User.findByIdAndUpdate(userId, { cart: [] });
 
-        res.status(200).json({ url: session.url });
+        return res.status(200).json({ url: session.url });
+
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ message: "Server error" });
+        console.error("Stripe Checkout Error:", err);
+
+        return res.status(500).json({
+            message: "Checkout failed",
+            error: err.message,
+        });
     }
 };
