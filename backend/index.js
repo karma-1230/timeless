@@ -1,67 +1,67 @@
+
 import dotenv from "dotenv";
 dotenv.config();
+
 import express from "express";
 import cors from "cors";
-import mongoose from "mongoose";
+import path from "path";
+
+import connectDB from "./config/db.js";
+
 import userRoutes from "./routes/userRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
-import stripeRoutes from "./routes/stripe.js"
-
+import stripeRoutes from "./routes/stripe.js";
 
 const app = express();
+
+// Middleware
 app.use(cors({
-    origin: "https://thetimeless.vercel.app", // your frontend URL
+    origin: "https://thetimeless.vercel.app",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    credentials: true,
 }));
+
 app.use(express.json());
 
-
-console.log(
-  "MONGO_URL exists:",
-  Boolean(process.env.MONGO_URL)
-);
-
-console.log(
-  "MONGO_URL format:",
-  process.env.MONGO_URL?.startsWith("mongodb+srv://")
-);
-
-
-mongoose
-    .connect(process.env.MONGO_URL)
-    .then(() => console.log("✅ MongoDB Connected"))
-    .catch((err) => {
-        console.error("❌ MongoDB Connection Failed:", err.message);
-    });
-
-app.use("/user", userRoutes);
-app.use("/admin", adminRoutes);
-app.use("/products", productRoutes);
-app.use("/order", stripeRoutes)
-import path from "path";
-
-app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
-
-//fixed cloud
-app.get("/debug-db", async (req, res) => {
+// Database connection middleware
+app.use(async (req, res, next) => {
     try {
-        await mongoose.connect(process.env.MONGO_URL, {
-            serverSelectionTimeoutMS: 10000
-        });
-
-        res.json({
-            success: true,
-            message: "Vercel connected to MongoDB"
-        });
+        await connectDB();
+        next();
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            name: error.name,
-            message: error.message,
-            cause: error.cause?.message || null
+        console.error("Database unavailable:", error.message);
+
+        return res.status(503).json({
+            message: "Database temporarily unavailable. Please try again.",
         });
     }
 });
-// ---------------------- SERVER START --------------------------------
 
-app.listen(5000, () => console.log("Server running on http://localhost:5000"));
+// API routes
+app.use("/user", userRoutes);
+app.use("/admin", adminRoutes);
+app.use("/products", productRoutes);
+app.use("/order", stripeRoutes);
+
+// Static files
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
+
+// Health check
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "Timeless API is running",
+        database: "Connected",
+    });
+});
+
+// Local development
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+    });
+}
+
+export default app;
