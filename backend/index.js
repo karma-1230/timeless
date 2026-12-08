@@ -7,6 +7,14 @@ import adminRoutes from "./routes/adminRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import stripeRoutes from "./routes/stripe.js"
 
+
+const app = express();
+app.use(cors({
+    origin: "https://thetimeless.vercel.app", // your frontend URL
+}));
+app.use(express.json());
+
+
 console.log(
   "MONGO_URL exists:",
   Boolean(process.env.MONGO_URL)
@@ -17,11 +25,6 @@ console.log(
   process.env.MONGO_URL?.startsWith("mongodb+srv://")
 );
 
-const app = express();
-app.use(cors({
-    origin: "https://thetimeless.vercel.app", // your frontend URL
-}));
-app.use(express.json());
 
 mongoose
     .connect(process.env.MONGO_URL)
