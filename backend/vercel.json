@@ -6,7 +6,10 @@
       "src": "index.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": "node_modules/stripe/esm/**"
+        "includeFiles": [
+          "node_modules/stripe/esm/**",
+          "node_modules/iconv-lite/**"
+        ]
       }
     }
   ],
