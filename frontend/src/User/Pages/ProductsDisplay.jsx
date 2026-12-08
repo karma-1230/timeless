@@ -97,10 +97,7 @@ function ProductsDisplay() {
                             style={{ cursor: "pointer" }}
                         >
                             <div className={styles.imageContainer}>
-                                <img
-                                    src={`https://timeless-backend.vercel.app/${p.image.replace(/^\/+/, "")}`}
-                                    alt={p.title}
-                                />
+                                <img src={product.image} alt={product.name} />
                                 <span
                                     className={`${styles.badge} ${p.quantity === 0 ? styles.soldOut : ""
                                         }`}

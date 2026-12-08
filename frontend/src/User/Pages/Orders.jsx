@@ -59,7 +59,7 @@ export default function Orders() {
                             {order.items.map((item) => (
                                 <div key={item.product._id} className={styles.itemRow}>
                                     {console.log(item)}
-                                    <img src={`https://timeless-backend.vercel.app${item.product.image}` || "/images/default-avatar.jpg"} alt={item.product.title} />
+                                    <img src={product.image} alt={product.name} />
                                     <div className={styles.itemDetails}>
                                         <h4>{item.product.title}</h4>
                                         <p>Qty: {item.quantity}</p>

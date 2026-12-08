@@ -162,7 +162,7 @@ export default function Profile() {
                     {/* Left Column: Profile Picture */}
                     <div className={styles.leftColumn}>
                         <div className={styles.profilePicWrapper}>
-                            <img src={`${url}${profilePic}`} alt="Profile" className={styles.profilePic} />
+                            <img src={profilePic} alt="Profile" className={styles.profilePic} />
                             {editMode && (
                                 <label className={styles.changePicBtn}>
                                     <span role="img" aria-label="camera">📷</span>

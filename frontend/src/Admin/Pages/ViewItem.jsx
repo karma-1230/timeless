@@ -112,15 +112,7 @@ const ViewItems = () => {
                         {filteredItems.length > 0 ? (
                             filteredItems.map((item) => (
                                 <div key={item._id} className={styles.card}>
-                                    <img
-                                        src={
-                                            item.image
-                                                ? `https://timeless-backend.vercel.app${item.image}`
-                                                : "/placeholder.jpg"
-                                        }
-                                        alt={item.title}
-                                        className={styles.image}
-                                    />
+                                    <img src={product.image} alt={product.name} />
 
                                     <div className={styles.info}>
                                         <h3>{item.title}</h3>

@@ -78,11 +78,7 @@ export default function Checkout() {
                     <div className={styles.cartItems}>
                         {user.cart.map((item, idx) => (
                             <div key={idx} className={styles.cartItem}>
-                                <img
-                                    src={`https://timeless-backend.vercel.app${item.product?.image}`}
-                                    alt={item.product?.title}
-                                    className={styles.image}
-                                />
+                                <img src={product.image} alt={product.name} />
                                 <div className={styles.details}>
                                     <h5>{item.product?.title}</h5>
                                     <p>Quantity: {item.quantity}</p>

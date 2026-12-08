@@ -86,11 +86,7 @@ const ProductDescription = () => {
                 {/* LEFT SIDE IMG */}
                 <div className={styles.leftColumn}>
                     <div className={styles.imageWrapper}>
-                        <img
-                            src={`https://timeless-backend.vercel.app${product.image}`}
-                            alt={product.title}
-                            className={styles.productImage}
-                        />
+                        <img src={product.image} alt={product.name} />
                     </div>
                 </div>
 
