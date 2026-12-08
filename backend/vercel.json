@@ -8,7 +8,8 @@
       "config": {
         "includeFiles": [
           "./node_modules/stripe/esm/**/*",
-          "./node_modules/iconv-lite/**/*"
+          "./node_modules/iconv-lite/**/*",
+          "./node_modules/iconv-lite/lib/helpers/merge-exports.js"
         ]
       }
     }
