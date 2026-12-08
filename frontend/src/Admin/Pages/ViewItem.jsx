@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import Navbar from "../Components/Navbar";
 import styles from "../Styles/ViewItems.module.css";
@@ -16,62 +17,74 @@ const ViewItems = () => {
 
     // ---------------- ADMIN AUTH + LOAD ITEMS ----------------
     useEffect(() => {
-        const loadItems = async () => {
-            try {
-                const res = await fetchItems();
-                console.log("Fetched items:", res.data);
-                setItems(res.data);   // ONLY REAL ITEMS
-            } catch (err) {
-                console.log("Error fetching items:", err);
-            }
-        };
+        const checkAuthAndLoadItems = async () => {
+            const token = localStorage.getItem("token");
 
-        loadItems();
-
-        const token = localStorage.getItem("token");
-        if (!token) {
-            navigate("/login");
-            return;
-        }
-
-        try {
-            const payload = JSON.parse(atob(token.split(".")[1]));
-
-            if (payload.role !== "admin") {
-                setAuth(false);
+            if (!token) {
+                navigate("/login");
                 return;
             }
 
-            setAuth(true);
-            setLoading(false);
-        } catch (err) {
-            navigate("/login");
-        }
+            try {
+                const payload = JSON.parse(atob(token.split(".")[1]));
+
+                if (payload.role !== "admin") {
+                    setAuth(false);
+                    setLoading(false);
+                    return;
+                }
+
+                setAuth(true);
+
+                const res = await fetchItems();
+
+                console.log("Fetched items:", res.data);
+
+                setItems(res.data);
+
+            } catch (err) {
+                console.error("Error loading items:", err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        checkAuthAndLoadItems();
     }, [navigate]);
 
     if (loading) return <p>Checking access...</p>;
+
     if (!auth) return <p>UNAUTHORIZED</p>;
 
     // ---------------- DELETE ITEM ----------------
     const handleDelete = async (item) => {
-        if (!window.confirm("Are you sure you want to delete this item?")) return;
+        if (!window.confirm("Are you sure you want to delete this item?")) {
+            return;
+        }
 
         try {
             await deleteItem(item._id);
 
-            // update UI
-            setItems((prev) => prev.filter((i) => i._id !== item._id));
+            setItems((prev) =>
+                prev.filter((i) => i._id !== item._id)
+            );
 
             alert("Item deleted!");
+
         } catch (err) {
+            console.error("Error deleting item:", err);
             alert("Error deleting item.");
         }
     };
 
     // ---------------- FILTERING ----------------
     const filteredItems = items.filter((item) => {
-        const matchCategory = category === "All" || item.category === category;
-        const matchSearch = item.title.toLowerCase().includes(search.toLowerCase());
+        const matchCategory =
+            category === "All" || item.category === category;
+
+        const matchSearch =
+            item.title?.toLowerCase().includes(search.toLowerCase());
+
         return matchCategory && matchSearch;
     });
 
@@ -111,22 +124,41 @@ const ViewItems = () => {
                     <div className={styles.grid}>
                         {filteredItems.length > 0 ? (
                             filteredItems.map((item) => (
-                                <div key={item._id} className={styles.card}>
-                                    <img src={product.image} alt={product.name} />
+                                <div
+                                    key={item._id}
+                                    className={styles.card}
+                                >
+                                    {/* PRODUCT IMAGE */}
+                                    <img
+                                        src={item.image}
+                                        alt={item.title}
+                                        onError={(e) => {
+                                            console.error(
+                                                "Image failed to load:",
+                                                item.image
+                                            );
+                                        }}
+                                    />
 
                                     <div className={styles.info}>
                                         <h3>{item.title}</h3>
-                                        <p className={styles.category}>{item.category}</p>
 
-                                        <p className={styles.price}>PKR {item.price}</p>
+                                        <p className={styles.category}>
+                                            {item.category}
+                                        </p>
+
+                                        <p className={styles.price}>
+                                            PKR {item.price}
+                                        </p>
 
                                         <p
-                                            className={`${styles.stock} ${item.quantity === 0
-                                                ? styles.out
-                                                : item.quantity <= 5
-                                                    ? styles.low
-                                                    : styles.in
-                                                }`}
+                                            className={`${styles.stock} ${
+                                                item.quantity === 0
+                                                    ? styles.out
+                                                    : item.quantity <= 5
+                                                        ? styles.low
+                                                        : styles.in
+                                            }`}
                                         >
                                             {item.quantity === 0
                                                 ? "Out of Stock"
@@ -137,7 +169,17 @@ const ViewItems = () => {
                                     </div>
 
                                     <div className={styles.actions}>
-                                        <button onClick={() => navigate(`/update-item/${item._id}`)} className={styles.edit}>Edit</button>
+                                        <button
+                                            onClick={() =>
+                                                navigate(
+                                                    `/update-item/${item._id}`
+                                                )
+                                            }
+                                            className={styles.edit}
+                                        >
+                                            Edit
+                                        </button>
+
                                         <button
                                             onClick={() => handleDelete(item)}
                                             className={styles.delete}
@@ -148,9 +190,12 @@ const ViewItems = () => {
                                 </div>
                             ))
                         ) : (
-                            <p className={styles.noItems}>No items found.</p>
+                            <p className={styles.noItems}>
+                                No items found.
+                            </p>
                         )}
                     </div>
+
                 </main>
             </div>
         </>
