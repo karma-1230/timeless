@@ -16,9 +16,10 @@ app.use(express.json());
 mongoose
     .connect(process.env.MONGO_URL)
     .then(() => console.log("✅ MongoDB Connected"))
-    .catch((err) => console.log("❌ Mongo Error:", err));
-
-
+    .catch((err) => {
+        console.error("❌ MongoDB Connection Failed:", err.message);
+    });
+    
 app.use("/user", userRoutes);
 app.use("/admin", adminRoutes);
 app.use("/products", productRoutes);
