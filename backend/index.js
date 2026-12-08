@@ -7,7 +7,15 @@ import adminRoutes from "./routes/adminRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import stripeRoutes from "./routes/stripe.js"
 
+console.log(
+  "MONGO_URL exists:",
+  Boolean(process.env.MONGO_URL)
+);
 
+console.log(
+  "MONGO_URL format:",
+  process.env.MONGO_URL?.startsWith("mongodb+srv://")
+);
 
 const app = express();
 app.use(cors({
