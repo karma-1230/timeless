@@ -19,7 +19,7 @@ mongoose
     .catch((err) => {
         console.error("❌ MongoDB Connection Failed:", err.message);
     });
-    
+
 app.use("/user", userRoutes);
 app.use("/admin", adminRoutes);
 app.use("/products", productRoutes);
@@ -28,7 +28,7 @@ import path from "path";
 
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
-
+//fixed cloud
 
 // ---------------------- SERVER START --------------------------------
 
