@@ -2,25 +2,34 @@
 .heroSection {
     background-color: #000;
     color: #fff;
-    min-height: 100vh;
     width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
     overflow: hidden;
 }
 
 .heroRow {
+    height: 100vh;
+    height: 100svh;
     min-height: 100vh;
-    height: 100%;
+    min-height: 100svh;
     background-color: #000;
     overflow: hidden;
+    margin: 0;
 }
 
-/* Curtain images */
+/* Curtain containers */
 .leftCurtain,
 .rightCurtain {
     position: relative;
     height: 100vh;
+    height: 100svh;
     overflow: hidden;
     z-index: 2;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .leftCurtain {
@@ -31,14 +40,16 @@
     animation: openRightCurtain 1.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
 }
 
+/* Show the complete original photos */
 .image {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
+    object-fit: contain;
+    object-position: center;
 }
 
-/* Move images outward, but keep them visible */
+/* Curtain animation */
 @keyframes openLeftCurtain {
     from {
         transform: translateX(0);
@@ -61,10 +72,13 @@
 
 /* Center content */
 .centerContent {
+    height: 100vh;
+    height: 100svh;
     background-color: #000;
     position: relative;
     z-index: 3;
     text-align: center;
+    align-items: center;
     opacity: 0;
     animation: revealCenter 1.2s ease forwards;
     animation-delay: 1s;
@@ -103,16 +117,21 @@
 /* Mobile layout */
 .mobileContainer {
     position: relative;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100svh;
     background-color: #000;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .mobileImage {
-    width: 100%;
-    height: 100vh;
-    object-fit: cover;
     display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
 }
 
 .mobileContent {
@@ -132,6 +151,7 @@
 @media (max-width: 767px) {
     .heroSection {
         min-height: 100vh;
+        min-height: 100svh;
     }
 }
 

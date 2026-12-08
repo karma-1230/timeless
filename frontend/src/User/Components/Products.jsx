@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import styles from "../Styles/Products.module.css";
-import { getProducts } from "../../api";
+import { API_BASE_URL, getProducts } from "../../api";
 import { useNavigate } from "react-router-dom";
 import { ProductContext } from "../context/ProductContext";
 import { useContext } from "react";
@@ -10,8 +10,6 @@ export default function Products() {
   const [loading, setLoading] = useState(true);
   const { setSelectedProduct } = useContext(ProductContext);
   const navigate = useNavigate();
-  const url = "http://localhost:5000"
-
   useEffect(() => {
     // Fetch products from API
     const fetchProducts = async () => {
@@ -80,7 +78,7 @@ export default function Products() {
                   {/* Product Image */}
                   <div className={styles.imageWrapper}>
                     <img
-                      src={`${url}${product.image}` || "/placeholder.svg"}
+                      src={new URL(product.image || "/placeholder.svg", `${API_BASE_URL}/`).href}
                       alt={product.name}
                       className={`card-img-top img-fluid ${styles.productImage}`}
                     />

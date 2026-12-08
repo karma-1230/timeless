@@ -69,12 +69,16 @@ export default function Checkout() {
             window.location.href = res.data.url;
 
         } catch (err) {
-            console.error(
-                "Checkout error:",
-                err.response?.data || err
-            );
+            const errorData = err.response?.data;
+            const errorMessage =
+                errorData?.error || errorData?.message || err.message;
 
-            alert("Error creating checkout session.");
+            console.error("Checkout error:", {
+                status: err.response?.status,
+                data: errorData,
+                error: err,
+            });
+            alert(`Error creating checkout session: ${errorMessage}`);
         }
     };
 
