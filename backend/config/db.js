@@ -6,12 +6,12 @@ let cached = global.mongoose;
 if (!cached) {
     cached = global.mongoose = {
         conn: null,
-        promise: null,
+        promise: null
     };
 }
 
 const connectDB = async () => {
-    if (cached.conn) {
+    if (cached.conn && mongoose.connection.readyState === 1) {
         return cached.conn;
     }
 
@@ -25,7 +25,7 @@ const connectDB = async () => {
             socketTimeoutMS: 45000,
             maxPoolSize: 10,
             minPoolSize: 0,
-            bufferCommands: false,
+            bufferCommands: false
         });
     }
 
@@ -36,7 +36,6 @@ const connectDB = async () => {
     } catch (error) {
         cached.promise = null;
         cached.conn = null;
-
         console.error("MongoDB connection failed:", error.message);
         throw error;
     }

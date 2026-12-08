@@ -15,16 +15,16 @@ import stripeRoutes from "./routes/stripe.js";
 
 const app = express();
 
-// Middleware
+// CORS
 app.use(cors({
     origin: "https://thetimeless.vercel.app",
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    credentials: true,
+    credentials: true
 }));
 
 app.use(express.json());
 
-// Database connection middleware
+// Database connection before API requests
 app.use(async (req, res, next) => {
     try {
         await connectDB();
@@ -33,7 +33,7 @@ app.use(async (req, res, next) => {
         console.error("Database unavailable:", error.message);
 
         return res.status(503).json({
-            message: "Database temporarily unavailable. Please try again.",
+            message: "Database temporarily unavailable"
         });
     }
 });
@@ -44,14 +44,14 @@ app.use("/admin", adminRoutes);
 app.use("/products", productRoutes);
 app.use("/order", stripeRoutes);
 
-// Static files
+// Static uploads
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 // Health check
 app.get("/", (req, res) => {
     res.status(200).json({
         message: "Timeless API is running",
-        database: "Connected",
+        database: "Connected"
     });
 });
 
