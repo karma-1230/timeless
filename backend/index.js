@@ -41,7 +41,25 @@ import path from "path";
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 //fixed cloud
+app.get("/debug-db", async (req, res) => {
+    try {
+        await mongoose.connect(process.env.MONGO_URL, {
+            serverSelectionTimeoutMS: 10000
+        });
 
+        res.json({
+            success: true,
+            message: "Vercel connected to MongoDB"
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            name: error.name,
+            message: error.message,
+            cause: error.cause?.message || null
+        });
+    }
+});
 // ---------------------- SERVER START --------------------------------
 
 app.listen(5000, () => console.log("Server running on http://localhost:5000"));
